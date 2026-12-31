@@ -1,0 +1,69 @@
+{
+  "type": "footer",
+  "name": "t:names.footer",
+  "sections": {
+    "fuss": {
+      "type": "fehde-fuss",
+      "settings": {
+        "logo": "shopify://shop_images/fehde-logo-schwarz.png",
+        "versand": "Versand 5,19 €, ab 40 € frei. Lieferzeit 3 bis 5 Tage.\nNur innerhalb Deutschlands.",
+        "widerruf_link": "shopify://pages/vertrag-widerrufen",
+        "menu": "fehde-fuss",
+        "instagram": "https://www.instagram.com/fehde.wrk",
+        "x": "https://x.com/fehdewrk"
+      }
+    },
+    "offen": {
+      "type": "fehde-offene-punkte",
+      "blocks": {
+        "impressum": {
+          "type": "seite",
+          "settings": {
+            "pfad": "/pages/impressum",
+            "punkte": "Name der Geschäftsführung, Telefon, HRB-Nummer und USt-ID eintragen"
+          }
+        },
+        "kontakt": {
+          "type": "seite",
+          "settings": {
+            "pfad": "/pages/contact",
+            "punkte": "Telefonnummer eintragen"
+          }
+        },
+        "widerruf": {
+          "type": "seite",
+          "settings": {
+            "pfad": "/pages/vertrag-widerrufen",
+            "punkte": "Automatische Eingangsbestätigung per E-Mail einrichten (App nötig)"
+          }
+        },
+        "belehrung": {
+          "type": "seite",
+          "settings": {
+            "pfad": "/policies/refund-policy",
+            "punkte": "Rechtlich prüfen lassen\nTelefonnummer eintragen"
+          }
+        },
+        "agb": {
+          "type": "seite",
+          "settings": {
+            "pfad": "/policies/terms-of-service",
+            "punkte": "Rechtlich prüfen lassen\nPlatzhalter ersetzen"
+          }
+        }
+      },
+      "block_order": [
+        "impressum",
+        "kontakt",
+        "widerruf",
+        "belehrung",
+        "agb"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "fuss",
+    "offen"
+  ]
+}

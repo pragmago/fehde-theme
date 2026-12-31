@@ -1,0 +1,25 @@
+<div class="f-fuss" id="fuss">
+  {%- if section.settings.logo -%}{{ section.settings.logo | image_url: width: 400 | image_tag: loading: 'lazy', alt: 'Fehde, Recht der Freien' }}{%- endif -%}
+  <p>{{ section.settings.versand | escape | newline_to_br }}</p>
+  {%- if section.settings.widerruf_link != blank -%}<a class="f-widerruf" href="{{ section.settings.widerruf_link }}">Vertrag widerrufen</a>{%- endif -%}
+  <nav aria-label="Rechtliches">
+    {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+    {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram }}" rel="noopener">Instagram</a>{%- endif -%}
+    {%- if section.settings.x != blank -%}<a href="{{ section.settings.x }}" rel="noopener">X</a>{%- endif -%}
+  </nav>
+</div>
+{% schema %}
+{
+  "name": "Fehde Fußzeile",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "textarea", "id": "versand", "label": "Versandhinweis" },
+    { "type": "url", "id": "widerruf_link", "label": "Seite „Vertrag widerrufen“", "info": "Gesetzlich vorgeschriebene Schaltfläche (§ 356a BGB). Nicht entfernen." },
+    { "type": "link_list", "id": "menu", "label": "Menü" },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "x", "label": "X" }
+  ],
+  "presets": [{ "name": "Fehde Fußzeile" }]
+}
+{% endschema %}

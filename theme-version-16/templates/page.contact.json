@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "fehde-kontakt",
+      "settings": {
+        "art": "kontakt",
+        "adresse": "Tannwald Handels UG (haftungsbeschränkt)\nBalzacstraße 7\n04105 Leipzig",
+        "email": "info@tannwald.com"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

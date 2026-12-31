@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "sax": {
+      "type": "fehde-produktkarte",
+      "settings": {
+        "product": "neck-knife-schub",
+        "vorsatz": "Alltagsmesser.",
+        "text": "Feststehend, 48 Gramm leicht, am Halsband oder in der Tasche getragen.",
+        "versand": "shopify://pages/versand"
+      }
+    },
+    "geldkatze": {
+      "type": "fehde-produktkarte",
+      "settings": {
+        "product": "geldkatze",
+        "vorsatz": "Geldbeutel.",
+        "text": "Für Münzen, in Sockenform mit Druckknöpfen. Der dicht gewebte Woll-Tartan ist besonders widerstandsfähig.",
+        "versand": "shopify://pages/versand"
+      }
+    },
+    "marschall": {
+      "type": "fehde-produktkarte",
+      "settings": {
+        "product": "kubotan-marschall",
+        "vorsatz": "Schlüsselanhänger.",
+        "text": "Schwarzes PETG mit Kohlefaser, umlaufendes Relief, hergestellt in Deutschland.",
+        "versand": "shopify://pages/versand"
+      }
+    },
+    "recht": {
+      "type": "fehde-recht",
+      "settings": {
+        "titel": "Recht\nder Freien",
+        "text": "Der Vibe vergangener Jahrhunderte elegant und pragmatisch aufgearbeitet für einen modernen Alltag irgendwo zwischen Krawatten und Trainingsjacken.",
+        "text_klein": "Im Mittelalter war die Fehde ein geregeltes Rechtsmittel: mit Grund, offen angesagt, mit drei Tagen Frist. Der Ewige Landfriede von Worms beendete sie 1495.",
+        "bild": "shopify://shop_images/fehde-f-grau.webp"
+      }
+    }
+  },
+  "order": [
+    "sax",
+    "geldkatze",
+    "marschall",
+    "recht"
+  ]
+}

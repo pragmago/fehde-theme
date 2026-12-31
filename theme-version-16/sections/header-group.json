@@ -1,0 +1,16 @@
+{
+  "type": "header",
+  "name": "t:names.header",
+  "sections": {
+    "kopf": {
+      "type": "fehde-kopf",
+      "settings": {
+        "logo": "shopify://shop_images/fehde-wortmarke.webp",
+        "menu": "fehde-kopf"
+      }
+    }
+  },
+  "order": [
+    "kopf"
+  ]
+}

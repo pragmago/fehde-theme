@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "fehde-sammlung",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

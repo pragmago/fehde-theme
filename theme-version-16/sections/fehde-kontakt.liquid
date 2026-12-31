@@ -1,0 +1,58 @@
+{%- assign s = section.settings -%}
+<section class="f-karte f-hell">
+  <div class="f-rahmen f-seitenrahmen">
+    <h1 class="f-titel{% if s.art == 'widerruf' %} f-titel--zwei{% endif %}">{{ s.titel | default: page.title | escape | newline_to_br }}</h1>
+    <div class="f-spalten">
+      <div class="f-text f-text--gross">
+        {{ page.content }}
+        {%- if s.adresse != blank -%}<p>{{ s.adresse | escape | newline_to_br }}</p>{%- endif -%}
+        {%- if s.email != blank or s.telefon != blank -%}
+          <p>
+            {%- if s.email != blank -%}<a href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a>{%- endif -%}
+            {%- if s.telefon != blank -%}<br>Telefon: <a href="tel:{{ s.telefon | remove: ' ' | escape }}">{{ s.telefon | escape }}</a>{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+      <div class="f-spalten__formular">
+        {%- if s.art == 'widerruf' -%}{%- assign fid = 'WiderrufFormular' -%}{%- else -%}{%- assign fid = 'KontaktFormular' -%}{%- endif -%}
+        {%- form 'contact', id: fid, class: 'f-formular' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="f-meldung" role="status" tabindex="-1" autofocus>{{ s.danke | escape }}</p>
+          {%- else -%}
+            {%- if form.errors -%}<p class="f-meldung" role="alert">Bitte prüfe deine Angaben, vor allem die E-Mail-Adresse.</p>{%- endif -%}
+            <label>Name<input type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}"{% if s.art == 'widerruf' %} required{% endif %}></label>
+            {%- if s.art == 'widerruf' -%}
+              <input type="hidden" name="contact[Betreff]" value="Widerruf eines Vertrags">
+              <label>Bestellnummer oder andere Angabe zum Vertrag<input type="text" name="contact[Vertrag]" required></label>
+              <label>E-Mail-Adresse<input type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email | escape }}" required></label>
+              <input type="hidden" name="contact[body]" value="Hiermit widerrufe ich den oben bezeichneten Vertrag.">
+              <button type="submit" class="f-knopf">Widerruf bestätigen</button>
+            {%- else -%}
+              <label>E-Mail-Adresse<input type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email | escape }}" required></label>
+              <label>Bestellnummer, falls vorhanden<input type="text" name="contact[Bestellnummer]"></label>
+              <label>Nachricht<textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
+              <p class="f-klein">Wir nutzen deine Angaben nur, um deine Anfrage zu beantworten. Mehr dazu in der <a href="/policies/privacy-policy">Datenschutzerklärung</a>.</p>
+              <button type="submit" class="f-knopf">Nachricht senden</button>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+{% schema %}
+{
+  "name": "Fehde Kontakt / Widerruf",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "select", "id": "art", "label": "Formular", "options": [{ "value": "kontakt", "label": "Kontakt" }, { "value": "widerruf", "label": "Vertrag widerrufen" }], "default": "kontakt" },
+    { "type": "textarea", "id": "titel", "label": "Überschrift", "info": "Leer lassen für den Seitentitel" },
+    { "type": "textarea", "id": "adresse", "label": "Anschrift" },
+    { "type": "text", "id": "email", "label": "E-Mail" },
+    { "type": "text", "id": "telefon", "label": "Telefon" },
+    { "type": "text", "id": "danke", "label": "Meldung nach dem Absenden", "default": "Danke, deine Nachricht ist angekommen." }
+  ],
+  "presets": [{ "name": "Fehde Kontakt / Widerruf" }]
+}
+{% endschema %}

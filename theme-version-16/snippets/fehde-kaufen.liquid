@@ -1,0 +1,18 @@
+{%- doc -%}
+  Kaufknopf mit Produktformular.
+  @param {object} product
+  @param {string} kennung - eindeutig auf der Seite
+  @param {string} section_id
+  @param {boolean} [mit_preis] - Preis im Knopf zeigen
+{%- enddoc -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+<product-form-component data-section-id="{{ section_id }}" data-product-id="{{ product.id }}" data-product-url="{{ product.url }}" data-quantity-default="1" on:submit="/handleSubmit">
+  <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
+  {%- form 'product', product, id: kennung, data-type: 'add-to-cart-form' -%}
+    <input type="hidden" name="id" ref="variantId" value="{{ v.id }}">
+    <input type="hidden" name="quantity" value="1">
+    {%- capture knopf -%}{%- if v.available -%}In den Warenkorb{%- else -%}Ausverkauft{%- endif -%}{%- if mit_preis -%}, {{ v.price | money }}{%- endif -%}{%- endcapture -%}
+    {%- render 'add-to-cart-button', add_to_cart_text: knopf, class: 'add-to-cart-button f-knopf', can_add_to_cart: v.available, show_icon: false, product: product -%}
+    <p class="product-form-text__error hidden" ref="addToCartTextError"></p>
+  {%- endform -%}
+</product-form-component>

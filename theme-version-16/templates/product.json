@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "fehde-produkt",
+      "settings": {
+        "hersteller": "Tannwald Handels UG (haftungsbeschränkt)\nBalzacstraße 7, 04105 Leipzig\ninfo@tannwald.com",
+        "versand": "shopify://pages/versand",
+        "andere": [
+          "neck-knife-schub",
+          "geldkatze",
+          "kubotan-marschall"
+        ]
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

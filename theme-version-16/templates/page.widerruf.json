@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "fehde-kontakt",
+      "settings": {
+        "art": "widerruf",
+        "titel": "Vertrag\nwiderrufen",
+        "danke": "Dein Widerruf ist bei uns eingegangen."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

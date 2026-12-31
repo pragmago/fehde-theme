@@ -1,0 +1,14 @@
+{%- doc -%}
+  Kleine Produktkachel mit Link zur Produktseite.
+  @param {object} product
+{%- enddoc -%}
+{%- assign m = product.metafields.fehde -%}
+{%- assign bild = m.buehnenbild.value | default: product.featured_image -%}
+{%- assign art = m.buehne.value | default: 'marschall' -%}
+<a class="f-kachel {% render 'fehde-ton', product: product %}" href="{{ product.url }}" style="background: {{ m.farbe.value | default: '#FFFFFF' }}">
+  <span class="f-rahmen f-kachel__innen">
+    <b>{{ product.title | escape }}</b>
+    {%- if bild -%}<span class="f-kachel__bild f-kachel__bild--{{ art }}">{{ bild | image_url: width: 1200 | image_tag: widths: '400, 700, 1200', sizes: '(max-width: 700px) 92vw, 46vw', loading: 'lazy', alt: '' }}</span>{%- endif -%}
+    <span class="f-kachel__fuss"><span>{{ product.type | escape }}</span><span>{{ product.price | money }}</span></span>
+  </span>
+</a>

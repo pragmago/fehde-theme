@@ -1,0 +1,15 @@
+{%- doc -%}
+  Liefert die Farbklasse zu einem Produkt: f-hell, f-mittel oder f-dunkel, je nach Metafeld „Hintergrundfarbe“.
+  @param {object} product
+{%- enddoc -%}
+{%- liquid
+  assign ton = product.metafields.fehde.farbe.value | default: '#FFFFFF'
+  assign helligkeit = ton | color_brightness
+  if helligkeit > 150
+    echo 'f-hell'
+  elsif helligkeit > 90
+    echo 'f-mittel'
+  else
+    echo 'f-dunkel'
+  endif
+-%}

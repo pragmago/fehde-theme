@@ -1,0 +1,10 @@
+<section class="f-karte f-hell">
+  <div class="f-rahmen f-seitenrahmen">
+    <h1 class="f-titel{% if page.title.size > 12 %} f-titel--lang{% endif %}">{{ page.title | escape }}</h1>
+    <div class="f-text">{{ page.content }}</div>
+  </div>
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+{% schema %}
+{ "name": "Fehde Textseite", "enabled_on": { "templates": ["page"] }, "settings": [], "presets": [{ "name": "Fehde Textseite" }] }
+{% endschema %}

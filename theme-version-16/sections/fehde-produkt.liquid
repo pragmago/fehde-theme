@@ -1,0 +1,107 @@
+{%- liquid
+  assign m = product.metafields.fehde
+  assign v = product.selected_or_first_available_variant
+  assign hinweise = m.sicherheitshinweise.value | newline_to_br | strip_newlines | split: '<br />'
+  assign zeilen = m.technische_daten.value | newline_to_br | strip_newlines | split: '<br />'
+  assign offen = m.offene_punkte.value | newline_to_br | strip_newlines | split: '<br />'
+  assign warnung = false
+  if hinweise[0] contains '!'
+    assign warnung = true
+  endif
+-%}
+<section class="f-karte {% render 'fehde-ton', product: product %}" style="background: {{ m.farbe.value | default: '#FFFFFF' }}">
+  <div class="f-rahmen f-karte__innen f-karte__innen--gross">
+    {%- render 'fehde-buehne', product: product, tag: 'h1', gross: true, zuerst: true -%}
+    <div class="f-kauf">
+      <div class="f-kauf__text">{{ product.description }}</div>
+      <div class="f-kauf__knopf">
+        <p class="f-preis">{{ v.price | money }}</p>
+        <p class="f-karte__steuer">inkl. MwSt., zzgl. <a href="{{ section.settings.versand | default: '/pages/versand' }}">Versand</a></p>
+        {%- render 'fehde-kaufen', product: product, kennung: 'Produkt-Kauf', section_id: section.id -%}
+        {%- if settings.fehde_lieferzeit != blank -%}<p class="f-karte__steuer">Lieferzeit {{ settings.fehde_lieferzeit | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+{%- capture fotos -%}
+  {%- for bild in product.images offset: 1 -%}
+    <div class="f-foto">{{ bild | image_url: width: 1200 | image_tag: widths: '400, 800, 1200', sizes: '(max-width: 700px) 50vw, 25vw', loading: 'lazy' }}</div>
+  {%- endfor -%}
+  {%- if settings.fehde_offene_punkte -%}
+    {%- for punkt in offen -%}
+      {%- assign anfang = punkt | slice: 0, 6 -%}
+      {%- if anfang == 'Foto: ' -%}
+        {%- assign motiv = punkt | remove_first: 'Foto: ' | escape -%}
+        {%- assign erster = motiv | slice: 0, 1 | upcase -%}
+        {%- assign rest = motiv | slice: 1, 200 -%}
+        <div class="f-foto f-foto--fehlt"><p><b>Foto fehlt</b><br>{{ erster }}{{ rest }}</p></div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if fotos contains 'f-foto' -%}
+  <section class="f-fotos" aria-label="Fotos">{{ fotos }}</section>
+  <div class="f-linie" aria-hidden="true"></div>
+{%- endif -%}
+<section class="f-angaben" aria-label="Produktinformation">
+  <div>
+    <h2>Technische Daten</h2>
+    <dl class="f-daten">
+      {%- for z in zeilen -%}
+        {%- assign teil = z | split: ': ' -%}
+        {%- if teil.size > 1 -%}<div><dt>{{ teil[0] | escape }}</dt><dd>{{ teil[1] | escape }}</dd></div>{%- endif -%}
+      {%- endfor -%}
+      {%- if v.sku != blank -%}<div><dt>Artikelnummer</dt><dd>{{ v.sku | escape }}</dd></div>{%- endif -%}
+    </dl>
+    <h2>Hersteller</h2>
+    <p>{{ section.settings.hersteller | escape | newline_to_br }}</p>
+    {%- if section.settings.label -%}
+      <h2>Gesetzliche Gewährleistung</h2>
+      {{ section.settings.label | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'f-label' }}
+    {%- endif -%}
+  </div>
+  <div>
+    {%- if hinweise.size > 0 -%}
+      <h2>{% if warnung %}{{ hinweise[0] | escape }}{% else %}Sicherheitshinweise{% endif %}</h2>
+      <ul>{%- for h in hinweise -%}{%- unless warnung and forloop.first -%}<li>{{ h | escape }}</li>{%- endunless -%}{%- endfor -%}</ul>
+    {%- endif -%}
+    {%- if m.pflege.value != blank -%}
+      <h2>Pflege</h2>
+      <p>{{ m.pflege.value | escape | newline_to_br }}</p>
+    {%- endif -%}
+    {%- if m.beipackzettel.value -%}
+      <a class="f-zettel" href="{{ m.beipackzettel.value | file_url }}" target="_blank" rel="noopener">
+        {%- if m.beipackzettel.value.preview_image -%}{{ m.beipackzettel.value.preview_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+        <span><b>Beipackzettel öffnen</b><br>PDF, eine Seite A5</span>
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+<section class="f-kacheln" aria-label="Weitere Produkte">
+  {%- assign gezeigt = 0 -%}
+  {%- for p in section.settings.andere -%}
+    {%- if p.id != product.id and gezeigt < 2 -%}
+      {%- render 'fehde-kachel', product: p -%}
+      {%- assign gezeigt = gezeigt | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+{% render 'add-to-cart-button-styles' %}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{
+  "name": "Fehde Produktseite",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "paragraph", "content": "Bild, Farbe, technische Daten, Pflege, Sicherheitshinweise und Beipackzettel stehen beim jeweiligen Produkt unter „Metafelder“. Weitere Fotos kommen aus den Produktbildern, ab dem zweiten Bild." },
+    { "type": "textarea", "id": "hersteller", "label": "Hersteller (Pflichtangabe)" },
+    { "type": "image_picker", "id": "label", "label": "EU-Gewährleistungslabel", "info": "Offizielle, unveränderte Grafik der EU in Deutsch" },
+    { "type": "url", "id": "versand", "label": "Link zu den Versandkosten" },
+    { "type": "product_list", "id": "andere", "label": "Weitere Produkte", "limit": 6 }
+  ],
+  "presets": [{ "name": "Fehde Produktseite" }]
+}
+{% endschema %}

@@ -1,0 +1,27 @@
+{%- doc -%}
+  Großer Produktname mit freigestelltem Bild. Der Text folgt immer unterhalb der Bühne und wird nie überdeckt.
+  @param {object} product
+  @param {string} tag - h1 oder h2
+  @param {boolean} [gross] - Produktseite
+  @param {boolean} [link] - Name und Bild führen zur Produktseite
+  @param {boolean} [zuerst] - Bild sofort laden
+{%- enddoc -%}
+{%- liquid
+  assign m = product.metafields.fehde
+  assign art = m.buehne.value | default: 'marschall'
+  assign bild = m.buehnenbild.value | default: product.featured_image
+  assign laden = 'lazy'
+  assign rang = 'auto'
+  if zuerst
+    assign laden = 'eager'
+    assign rang = 'high'
+  endif
+-%}
+<div class="f-innen"><div class="f-buehne f-buehne--{{ art }}{% if gross %} f-buehne--gross{% endif %}">
+  <{{ tag }} class="f-name">{% if link %}<a href="{{ product.url }}">{{ product.title | escape }}</a>{% else %}{{ product.title | escape }}{% endif %}</{{ tag }}>
+  {%- if bild -%}
+    {%- if link -%}<a class="f-bild" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{%- else -%}<div class="f-bild">{%- endif -%}
+      {{ bild | image_url: width: 1870 | image_tag: widths: '600, 900, 1200, 1870', sizes: '92vw', loading: laden, fetchpriority: rang, alt: bild.alt }}
+    {%- if link -%}</a>{%- else -%}</div>{%- endif -%}
+  {%- endif -%}
+</div></div>

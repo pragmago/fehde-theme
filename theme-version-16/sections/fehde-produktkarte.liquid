@@ -1,0 +1,37 @@
+{%- assign s = section.settings -%}
+{%- assign p = s.product -%}
+{%- if p != blank -%}
+<section{% if section.index == 1 %} id="ware"{% endif %} class="f-karte {% render 'fehde-ton', product: p %}" style="background: {{ p.metafields.fehde.farbe.value | default: '#FFFFFF' }}" aria-label="{{ p.title | escape }}">
+  <div class="f-rahmen f-karte__innen">
+    {%- if section.index == 1 -%}
+      {%- render 'fehde-buehne', product: p, tag: 'h1', link: true, zuerst: true -%}
+    {%- else -%}
+      {%- render 'fehde-buehne', product: p, tag: 'h2', link: true -%}
+    {%- endif -%}
+    <div class="f-karte__fuss">
+      <p class="f-karte__text">{% if s.vorsatz != blank %}<b>{{ s.vorsatz | escape }}</b> {% endif %}{{ s.text | escape }}</p>
+      <div>
+        {%- assign kennung = 'Karte-' | append: section.id -%}
+        {%- render 'fehde-kaufen', product: p, kennung: kennung, section_id: section.id, mit_preis: true -%}
+        <p class="f-karte__steuer">inkl. MwSt., zzgl. <a href="{{ s.versand | default: '/pages/versand' }}">Versand</a>{% if settings.fehde_lieferzeit != blank %}<br>Lieferzeit {{ settings.fehde_lieferzeit | escape }}{% endif %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+{%- endif -%}
+{% render 'add-to-cart-button-styles' %}
+{% schema %}
+{
+  "name": "Fehde Produktkarte",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "product", "id": "product", "label": "Produkt" },
+    { "type": "paragraph", "content": "Bild, Hintergrundfarbe und Anordnung stehen beim Produkt unter „Metafelder“." },
+    { "type": "text", "id": "vorsatz", "label": "Fettes Wort vor dem Text" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "url", "id": "versand", "label": "Link zu den Versandkosten" }
+  ],
+  "presets": [{ "name": "Fehde Produktkarte" }]
+}
+{% endschema %}

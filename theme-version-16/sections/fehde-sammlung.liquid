@@ -1,0 +1,11 @@
+<section class="f-karte f-hell">
+  <h1 class="f-titel">Ausrüstung</h1>
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+<section class="f-kacheln" aria-label="Produkte">
+  {%- for p in collection.products -%}{%- render 'fehde-kachel', product: p -%}{%- endfor -%}
+</section>
+<div class="f-linie" aria-hidden="true"></div>
+{% schema %}
+{ "name": "Fehde Sammlung", "enabled_on": { "templates": ["collection"] }, "settings": [], "presets": [{ "name": "Fehde Sammlung" }] }
+{% endschema %}

@@ -1,0 +1,138 @@
+{%- doc -%}
+  Gestaltung „Druck“, Version 16: gedruckte Rahmen, Linien, Produktbühnen. Wird im Seitenkopf geladen.
+{%- enddoc -%}
+{%- assign fett = settings.type_body_font | font_modify: 'weight', '800' -%}
+{%- assign schwer = settings.type_body_font | font_modify: 'weight', '700' -%}
+{%- assign halb = settings.type_body_font | font_modify: 'weight', '600' -%}
+{%- assign mittel = settings.type_body_font | font_modify: 'weight', '500' -%}
+<style>
+  {%- if fett -%}{{ fett | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if schwer -%}{{ schwer | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if halb -%}{{ halb | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if mittel -%}{{ mittel | font_face: font_display: 'swap' }}{%- endif -%}
+  .f-seite { padding: 0 clamp(6px, 1.2vw, 16px) clamp(6px, 1.2vw, 16px); background: #fff; font-family: var(--font-body--family); }
+  .f-aussen, .f-rahmen { border: 16px solid transparent; }
+  .f-aussen { border-image: url("{{ 'fehde-rahmen-schwarz-a.webp' | file_url }}") 48 / 20px / 0 round; overflow: clip; }
+  .f-rahmen { border-width: 14px; border-image: url("{{ 'fehde-rahmen-schwarz-b.webp' | file_url }}") 48 / 18px round; }
+  .f-dunkel .f-rahmen, .f-rahmen--weiss { border-image-source: url("{{ 'fehde-rahmen-weiss.webp' | file_url }}"); }
+  .f-linie { background: url("{{ 'fehde-linie.webp' | file_url }}") 0 50% / 1152px 24px repeat-x; height: 24px; margin: -12px 0; position: relative; z-index: 3; }
+  .f-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding: 14px clamp(16px, 3.2vw, 42px) 20px; background: #fff; color: #111; font-family: var(--font-body--family); }
+  .f-kopf__logo img { height: 60px; width: auto; display: block; }
+  .f-kopf nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(13px, 2vw, 26px); font-size: clamp(15px, 1.4vw, 17px); font-weight: 500; line-height: 1.5; }
+  .f-kopf nav a, .f-kopf__korb { color: inherit; text-decoration: none; padding: 8px 0; font: inherit; background: none; border: 0; cursor: pointer; white-space: nowrap; }
+  .f-kopf nav a:hover, .f-kopf__korb:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .f-kopf cart-icon { display: inline; }
+  .f-kopf cart-icon :is(.f-zahl, .f-zahl *) { position: static !important; display: inline !important; width: auto !important; height: auto !important; clip: auto !important; clip-path: none !important; margin: 0 !important; animation: none !important; }
+  .f-hell { color: #111; }
+  .f-mittel, .f-dunkel { color: #fff; }
+  .f-karte { position: relative; overflow: hidden; padding: clamp(14px, 2vw, 26px); font-size: 17px; line-height: 1.5; }
+  .f-karte.f-hell { background-color: #fff; }
+  .f-karte a { color: inherit; }
+  .f-karte__innen { padding: clamp(6px, 1vw, 14px) clamp(8px, 1.6vw, 22px) clamp(14px, 1.6vw, 22px); }
+  .f-karte__innen--gross { padding-bottom: clamp(18px, 2vw, 28px); }
+  .f-innen{container-type:inline-size}.f-buehne{--h:43;--x:372px;--u:max(.55cqw,min(1cqw,calc((100vh - var(--x))/var(--h))));position:relative;height:calc(var(--h)*var(--u));margin-bottom:clamp(14px,1.6vw,22px)}.f-name{font-family:var(--font-body--family);margin:0 0 0 -.03em;color:inherit;font-weight:800;letter-spacing:-.06em;white-space:nowrap;font-size:calc(var(--n)*var(--u));line-height:.9}.f-bild{position:absolute;right:0;top:calc(var(--m)*var(--u));width:calc(var(--w)*var(--u));transform:translateY(-50%) rotate(var(--r));filter:drop-shadow(0 calc(2*var(--u)) calc(1.5*var(--u)) rgba(0,0,0,.4))}.f-buehne--sax{--n:29;--w:96;--m:27;--r:-7deg}.f-buehne--geldkatze{--h:51;--n:22;--w:86;--m:32;--r:-6deg;--x:215px}.f-buehne--marschall{--n:22;--w:97;--h:42;--m:25.6;--r:-9deg;--x:150px}.f-buehne--gross.f-buehne--gross{--x:455px}@media(max-width:700px){.f-buehne--sax{--h:61;--n:44;--w:108;--m:40;--r:-11deg}.f-buehne--sax .f-bild{right:-4cqw}.f-buehne--geldkatze{--h:58;--w:100;--m:38}}@media(min-width:900px){.f-buehne--sax{--h:37.5}.f-buehne--geldkatze{--h:46}.f-buehne--gross.f-buehne--sax{--h:41.5}.f-buehne--gross.f-buehne--geldkatze{--h:48}}
+  .f-name a { text-decoration: none; }
+  .f-bild { display: block; }
+  .f-bild img { display: block; width: 100%; height: auto; }
+  .f-karte__fuss { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; }
+  .f-karte__text { margin: 0; max-width: 500px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.4; color: inherit; }
+  .f-karte__text b { font-weight: 600; }
+  .f-knopf.f-knopf { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 0; box-shadow: none; background: #111; color: #fff; font: 600 18px/1.3 var(--font-body--family); letter-spacing: 0; text-transform: none; padding: 17px 26px; cursor: pointer; text-decoration: none; }
+  .f-knopf.f-knopf:hover { background: #333; }
+  .f-dunkel .f-knopf.f-knopf { background: #fff; color: #111; }
+  .f-dunkel .f-knopf.f-knopf:hover { background: #e9e6df; }
+  .f-knopf[disabled] { opacity: .6; cursor: not-allowed; }
+  .f-karte__steuer { margin: 9px 0 0; font-size: 16px; line-height: 1.35; color: inherit; }
+  .f-karte .product-form-text__error { margin: 8px 0 0; color: inherit; font-weight: 600; }
+  .f-kauf { position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 26px 56px; }
+  .f-kauf__text { flex: 1 1 min(100%, 380px); max-width: 620px; }
+  .f-kauf__text p { margin: 18px 0 0; font-size: 18px; line-height: 1.5; color: inherit; }
+  .f-kauf__text p:first-child { margin: 0; font-size: clamp(21px, 2.1vw, 27px); font-weight: 500; line-height: 1.32; letter-spacing: -.01em; }
+  .f-kauf__text strong { font-weight: inherit; }
+  .f-kauf__knopf { flex: 0 1 340px; }
+  .f-kauf__knopf .f-karte__steuer { margin: 8px 0 18px; }
+  .f-kauf__knopf .f-karte__steuer:last-child { margin: 12px 0 0; }
+  .f-kauf__knopf .f-knopf.f-knopf { width: 100%; font-size: 19px; padding: 19px 26px; }
+  .f-preis { margin: 0; font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.03em; color: inherit; }
+  .f-fotos { background: #fff; padding: clamp(14px, 2vw, 26px); display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+  .f-foto { box-sizing: border-box; aspect-ratio: 4 / 5; overflow: hidden; max-width: 480px; }
+  .f-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .f-foto--fehlt { border: 2px dashed #946a3e; background: #f6efe6; color: #111; display: flex; align-items: flex-end; padding: clamp(10px, 1.4vw, 18px); font-size: clamp(15px, 1.4vw, 17px); line-height: 1.35; }
+  .f-foto p { margin: 0; color: inherit; }
+  .f-foto b { font-weight: 600; }
+  .f-angaben { background: #fff; color: #111; padding: calc(clamp(14px, 2vw, 26px) + clamp(14px, 2.2vw, 30px)) calc(clamp(14px, 2vw, 26px) + clamp(10px, 2.2vw, 30px)); display: flex; flex-wrap: wrap; gap: 44px clamp(36px, 6vw, 90px); font-size: 17px; line-height: 1.5; }
+  .f-angaben > div { flex: 1 1 min(100%, 420px); }
+  .f-angaben h2 { margin: 36px 0 16px; font-family: var(--font-body--family); font-weight: 700; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -.02em; color: inherit; }
+  .f-angaben h2:first-child { margin-top: 0; }
+  .f-angaben p { margin: 0; }
+  .f-angaben ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; list-style: disc; }
+  .f-daten { margin: 0; border-top: 1px solid #111; }
+  .f-daten div { display: flex; gap: 16px; padding: 11px 0; border-bottom: 1px solid #111; }
+  .f-daten dt { flex: 0 0 42%; font-weight: 600; }
+  .f-daten dd { margin: 0; }
+  .f-label { max-width: 100%; height: auto; }
+  .f-zettel { display: flex; align-items: center; gap: 22px; margin-top: 36px; color: inherit; text-decoration: none; font-size: 18px; }
+  .f-zettel img { width: 112px; height: auto; display: block; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  .f-zettel b { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .f-kacheln { display: flex; flex-wrap: wrap; }
+  .f-kachel { flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(14px, 2vw, 26px); position: relative; overflow: hidden; display: block; text-decoration: none; }
+  .f-kachel__innen { display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; height: 100%; padding: 8px 16px 18px; }
+  .f-kachel b { display: block; font-weight: 800; letter-spacing: -.06em; font-size: clamp(56px, 7.4vw, 104px); line-height: 1; margin-left: -.03em; }
+  .f-kachel__bild { display: block; margin: 30px 0 44px; }
+  .f-kachel__bild--geldkatze { margin: 12px 0 26px; }
+  .f-kachel__bild--marschall { margin: 58px 0 66px; }
+  .f-kachel__bild img { display: block; width: 100%; height: auto; transform: rotate(-7deg); }
+  .f-kachel__fuss { display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 500; line-height: 1.5; }
+  .f-seite :focus-visible, .f-kopf :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .f-buehne--sax .f-bild img { animation: f-zug 1s cubic-bezier(.16, .9, .2, 1); }
+    @keyframes f-zug { from { translate: 105% -28%; } }
+  }
+  .f-recht { position: relative; overflow: hidden; padding: clamp(14px, 2vw, 26px); background: #111; color: #fff; }
+  .f-recht__f { position: absolute; height: calc(100% - clamp(76px, 9.4vw, 124px)); width: auto; max-width: none; right: clamp(34px, 7.4vw, 96px); top: clamp(38px, 4.7vw, 62px); }
+  .f-recht__innen { position: relative; padding: clamp(22px, 3.4vw, 48px) clamp(8px, 2.4vw, 34px) clamp(26px, 3.4vw, 48px); }
+  .f-recht h2 { margin: 0 0 0 -.03em; color: #fff; font-family: var(--font-body--family); font-weight: 800; font-size: clamp(56px, calc(15vw - 6px), 176px); line-height: .9; letter-spacing: -.06em; }
+  .f-recht__gross { margin: clamp(30px, 6vw, 84px) 0 0; font-size: clamp(23px, 2.7vw, 34px); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; max-width: 720px; color: #fff; text-wrap: pretty; }
+  .f-recht__klein { margin: 28px 0 0; font-size: 17px; line-height: 1.5; max-width: 480px; color: #cfcfcf; text-wrap: pretty; }
+  .f-fuss { padding: 36px clamp(16px, 3vw, 40px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; font-size: 16px; line-height: 1.5; background: #fff; color: #111; }
+  .f-fuss img { width: 130px; height: auto; display: block; }
+  .f-fuss p { margin: 0; }
+  .f-fuss a { color: inherit; }
+  .f-fuss nav { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+  .f-fuss nav a { text-decoration: none; padding: 6px 0; }
+  .f-fuss nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .f-widerruf { display: inline-block; border: 2px solid #111; padding: 13px 20px; font-weight: 600; text-decoration: none; }
+  .f-widerruf.f-widerruf:hover { background: #111; color: #fff; }
+  .f-seitenrahmen { padding: clamp(8px, 1.4vw, 18px) clamp(10px, 2.2vw, 30px) clamp(26px, 3.4vw, 46px); }
+  .f-titel { margin: 0 0 0 -.03em; font-family: var(--font-body--family); font-weight: 800; letter-spacing: -.06em; font-size: clamp(50px, 13vw, 190px); line-height: .95; color: inherit; }
+  .f-titel--zwei { font-size: clamp(54px, 14.5vw, 190px); }
+  .f-titel--lang { font-size: clamp(38px, 9vw, 120px); overflow-wrap: anywhere; hyphens: auto; }
+  .f-seitenrahmen > .f-text { margin-top: clamp(28px, 4vw, 56px); }
+  .f-spalten { display: flex; flex-wrap: wrap; gap: 36px clamp(36px, 6vw, 90px); margin-top: clamp(28px, 4vw, 56px); }
+  .f-spalten > .f-text { flex: 1 1 min(100%, 340px); }
+  .f-spalten__formular { flex: 1 1 min(100%, 460px); }
+  .f-text, .shopify-policy__container { font-size: 18px; line-height: 1.5; color: #111; }
+  .f-text p, .f-text ul { margin: 0 0 24px; max-width: 680px; }
+  .f-text ul { padding-left: 20px; list-style: disc; }
+  .f-text h2, .f-text h3 { margin: 32px 0 10px; font-family: var(--font-body--family); font-weight: 700; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; color: inherit; }
+  .f-text > :first-child { margin-top: 0; }
+  .f-text a { text-decoration: underline; text-underline-offset: 4px; }
+  .f-text strong { font-weight: 600; }
+  .f-text--gross > p { max-width: 460px; }
+  .f-text--gross > p:first-child { font-size: clamp(21px, 2.1vw, 27px); font-weight: 500; line-height: 1.32; letter-spacing: -.01em; }
+  .f-formular { display: grid; gap: 20px; font-size: 18px; }
+  .f-formular label { display: grid; gap: 7px; font-weight: 600; }
+  .f-formular input:not([type=hidden]), .f-formular textarea { width: 100%; box-sizing: border-box; border: 2px solid #111; border-radius: 0; box-shadow: none; background: #fff; color: #111; padding: 14px; font: 400 18px/1.4 var(--font-body--family); }
+  .f-formular .f-knopf.f-knopf { justify-self: start; font-size: 19px; padding: 19px 28px; }
+  .f-klein { margin: 0; font-size: 16px; }
+  .f-meldung { border: 2px solid #111; padding: 16px 18px; font-weight: 500; margin: 0; }
+  .shopify-policy__container { max-width: none; margin: 0; padding: clamp(28px, 4vw, 64px) clamp(24px, 5vw, 72px); background: #fff; }
+  .shopify-policy__title { text-align: left; }
+  .shopify-policy__container h1 { margin: 0 0 clamp(28px, 4vw, 56px) -.03em; font-family: var(--font-body--family); font-weight: 800; letter-spacing: -.05em; font-size: clamp(38px, 9vw, 120px); line-height: 1; overflow-wrap: anywhere; }
+  .shopify-policy__body :is(h2, h3) { margin: 32px 0 10px; font-family: var(--font-body--family); font-weight: 700; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
+  .shopify-policy__body :is(p, ul) { margin: 0 0 18px; max-width: 760px; }
+  .shopify-policy__body a { text-decoration: underline; text-underline-offset: 4px; }
+  .f-offen { margin: 0; padding: 22px clamp(16px, 4vw, 64px); background: #f3e6d6; color: #111; border-top: 2px dashed #946a3e; font-size: 16px; line-height: 1.5; }
+  .f-offen p { margin: 0 0 6px; font-weight: 600; }
+  .f-offen ul { margin: 0; padding-left: 1.2em; list-style: disc; }
+</style>
