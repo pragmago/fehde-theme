@@ -1,15 +1,10 @@
 {%- doc -%}
   Gestaltung „Druck“, Version 16: gedruckte Rahmen, Linien, Produktbühnen. Wird im Seitenkopf geladen.
 {%- enddoc -%}
-{%- assign fett = settings.type_body_font | font_modify: 'weight', '800' -%}
-{%- assign schwer = settings.type_body_font | font_modify: 'weight', '700' -%}
-{%- assign halb = settings.type_body_font | font_modify: 'weight', '600' -%}
-{%- assign mittel = settings.type_body_font | font_modify: 'weight', '500' -%}
+<link rel="preload" as="font" type="font/woff2" href="{{ 'fehde-hanken-grotesk.woff2' | asset_url }}" crossorigin>
 <style>
-  {%- if fett -%}{{ fett | font_face: font_display: 'swap' }}{%- endif -%}
-  {%- if schwer -%}{{ schwer | font_face: font_display: 'swap' }}{%- endif -%}
-  {%- if halb -%}{{ halb | font_face: font_display: 'swap' }}{%- endif -%}
-  {%- if mittel -%}{{ mittel | font_face: font_display: 'swap' }}{%- endif -%}
+  @font-face { font-family: 'Hanken Grotesk'; src: url("{{ 'fehde-hanken-grotesk.woff2' | asset_url }}") format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  :root, body { --font-body--family: 'Hanken Grotesk', Arial, sans-serif; --font-heading--family: 'Hanken Grotesk', Arial, sans-serif; --font-subheading--family: 'Hanken Grotesk', Arial, sans-serif; --font-accent--family: 'Hanken Grotesk', Arial, sans-serif; }
   .f-seite { padding: 0 clamp(6px, 1.2vw, 16px) clamp(6px, 1.2vw, 16px); background: #fff; font-family: var(--font-body--family); }
   .f-aussen, .f-rahmen { border: 16px solid transparent; }
   .f-aussen { border-image: url("{{ 'fehde-rahmen-schwarz-a.webp' | file_url }}") 48 / 20px / 0 round; overflow: clip; }

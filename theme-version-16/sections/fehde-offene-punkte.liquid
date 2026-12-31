@@ -1,0 +1,27 @@
+{%- if settings.fehde_offene_punkte -%}
+  {%- capture zeilen -%}
+    {%- if request.page_type == 'product' -%}{{ product.metafields.fehde.offene_punkte.value | escape | newline_to_br }}<br />{%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.pfad != blank and request.path contains block.settings.pfad -%}{{ block.settings.punkte | escape | newline_to_br }}<br />{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign punkte = zeilen | strip_newlines | split: '<br />' -%}
+  {%- if punkte.size > 0 -%}
+    <aside class="f-offen" aria-label="Offene Punkte">
+      <p>Auf dieser Seite noch offen (Hinweis nur für die Testseite)</p>
+      <ul>{%- for punkt in punkte -%}{%- assign sauber = punkt | strip -%}{%- if sauber != blank -%}<li>{{ sauber }}</li>{%- endif -%}{%- endfor -%}</ul>
+    </aside>
+  {%- endif -%}
+{%- endif -%}
+{% schema %}
+{
+  "name": "Fehde offene Punkte",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [{ "type": "paragraph", "content": "Ein- und ausblenden unter Theme-Einstellungen, Fehde Testseite. Bei Produkten kommt die Liste aus dem Metafeld „Offene Punkte“." }],
+  "blocks": [{ "type": "seite", "name": "Seite", "settings": [
+    { "type": "text", "id": "pfad", "label": "Pfad der Seite", "info": "zum Beispiel /pages/impressum" },
+    { "type": "textarea", "id": "punkte", "label": "Offene Punkte, einer pro Zeile" }
+  ] }],
+  "presets": [{ "name": "Fehde offene Punkte" }]
+}
+{% endschema %}
