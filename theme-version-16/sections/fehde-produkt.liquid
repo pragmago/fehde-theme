@@ -15,7 +15,7 @@
     <div class="f-kauf">
       <div class="f-kauf__text">{{ product.description }}</div>
       <div class="f-kauf__knopf">
-        <p class="f-preis">{{ v.price | money }}</p>
+        <p class="f-preis">{{ v.price | money_without_currency }} €</p>
         <p class="f-karte__steuer">inkl. MwSt., zzgl. <a href="{{ section.settings.versand | default: '/pages/versand' }}">Versand</a></p>
         {%- render 'fehde-kaufen', product: product, kennung: 'Produkt-Kauf', section_id: section.id -%}
         {%- if settings.fehde_lieferzeit != blank -%}<p class="f-karte__steuer">Lieferzeit {{ settings.fehde_lieferzeit | escape }}</p>{%- endif -%}
@@ -72,7 +72,7 @@
     {%- endif -%}
     {%- if m.beipackzettel.value -%}
       <a class="f-zettel" href="{{ m.beipackzettel.value | file_url }}" target="_blank" rel="noopener">
-        {%- if m.beipackzettel.value.preview_image -%}{{ m.beipackzettel.value.preview_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+        {%- if m.beipackzettel_bild.value -%}{{ m.beipackzettel_bild.value | image_url: width: 360 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
         <span><b>Beipackzettel öffnen</b><br>PDF, eine Seite A5</span>
       </a>
     {%- endif -%}
